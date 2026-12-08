@@ -19,6 +19,13 @@ public class Main {
 
          //nextDouble() waits for an input and stores it in "temperatureCelsius"
          System.out.println("Enter temperature in °C :");
+     //While Loop repeats condition while its true.
+     //! means NOT this while loop runs while the input is NOT a number
+         while (!input.hasNextDouble())
+         {
+             System.out.print("Please enter a valid number: ");
+             input.next();
+         }
          double temperatureCelsius = input.nextDouble();
 
          System.out.println("Sensor " + sensorID + " ready");
