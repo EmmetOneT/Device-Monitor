@@ -1,28 +1,38 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main (String[] args)
     {
+     //Variables Assign a word to a value to be reused
      String sensorID = "TEMP-002";
      String location = "Test Lab";
-     double temperatureCelsius = 20.0;
+     //System.in is a keyboard input
+     Scanner input = new Scanner(System.in);
      double minTemperatureCelsius = 10.0;
      double maxTemperatureCelsius = 30.0;
 
      System.out.println("Device Monitor Started");
-     System.out.println("Sensor " + sensorID + " ready");
-     System.out.println("Temperature: " + temperatureCelsius + " C");
-     System.out.println("Location: " + location);
 
-     if (temperatureCelsius > maxTemperatureCelsius)
-     {
-         System.out.println("WARNING: Temperature too high");
+     //For loop. (=1 Start counter at 1) (<=3 Continue while counter is 3 or less)(++ add 1 after each)
+     for(int reading = 1; reading <=3; reading++) {
+         System.out.println("Reading " + reading + " of 3");
+
+         //nextDouble() waits for an input and stores it in "temperatureCelsius"
+         System.out.println("Enter temperature in °C :");
+         double temperatureCelsius = input.nextDouble();
+
+         System.out.println("Sensor " + sensorID + " ready");
+         System.out.println("Temperature: " + temperatureCelsius + " C");
+         System.out.println("Location: " + location);
+
+         if (temperatureCelsius > maxTemperatureCelsius) {
+             System.out.println("WARNING: Temperature too high");
+         } else if (temperatureCelsius < minTemperatureCelsius) {
+             System.out.println("WARNING: Temperature too low");
+         } else {
+             System.out.println("Temperature normal");
+         }
      }
-     else if (temperatureCelsius < minTemperatureCelsius)
-     {
-         System.out.println("WARNING: Temperature too low");
-     }
-     else
-     {
-         System.out.println("Temperature normal");
-     }
+     input.close();
     }
 }
