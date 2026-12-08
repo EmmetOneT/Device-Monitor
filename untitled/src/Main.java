@@ -3,11 +3,21 @@ public class Main {
     {
      String sensorID = "TEMP-002";
      String location = "Test Lab";
-     double temperatureCelsius = 28.7;
+     double temperatureCelsius = 30.0;
+     double maxTemperatureCelsius = 30.0;
 
      System.out.println("Device Monitor Started");
      System.out.println("Sensor " + sensorID + " ready");
      System.out.println("Temperature: " + temperatureCelsius + " C");
      System.out.println("Location: " + location);
+
+     if (temperatureCelsius > maxTemperatureCelsius)
+     {
+         System.out.println("WARNING: Temperature too high");
+     }
+     else
+     {
+         System.out.println("Temperature normal");
+     }
     }
 }
