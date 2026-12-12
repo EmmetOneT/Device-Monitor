@@ -34,7 +34,10 @@ public class Main
          System.out.println("Location: " + location);
 
          //Call method
-        checkTemperature(temperatureCelsius, minTemperatureCelsius, maxTemperatureCelsius);
+        String temperatureStatus = checkTemperature(
+                temperatureCelsius, minTemperatureCelsius, maxTemperatureCelsius
+        );
+        System.out.println(temperatureStatus);
      }
      input.close();
     }
@@ -43,17 +46,18 @@ public class Main
     //private - used in THIS class
     //static - allows calling directly from "main"
     //void - returns no value
-    private static void checkTemperature(
+    //String - method must send back a text value
+    private static String checkTemperature(
             double temperatureCelsius,
             double minTemperatureCelsius,
             double maxTemperatureCelsius)
     {
         if (temperatureCelsius > maxTemperatureCelsius) {
-            System.out.println("WARNING: Temperature too high");
+            return "WARNING: Temperature too high";
         } else if (temperatureCelsius < minTemperatureCelsius) {
-            System.out.println("WARNING: Temperature too low");
+            return "WARNING: Temperature too low";
         } else {
-            System.out.println("Temperature normal");
+            return "Temperature normal";
         }
     }
 }
