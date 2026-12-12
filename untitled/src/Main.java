@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-public class Main {
+public class Main
+{
     public static void main (String[] args)
     {
      //Variables Assign a word to a value to be reused
@@ -32,14 +33,27 @@ public class Main {
          System.out.println("Temperature: " + temperatureCelsius + " C");
          System.out.println("Location: " + location);
 
-         if (temperatureCelsius > maxTemperatureCelsius) {
-             System.out.println("WARNING: Temperature too high");
-         } else if (temperatureCelsius < minTemperatureCelsius) {
-             System.out.println("WARNING: Temperature too low");
-         } else {
-             System.out.println("Temperature normal");
-         }
+         //Call method
+        checkTemperature(temperatureCelsius, minTemperatureCelsius, maxTemperatureCelsius);
      }
      input.close();
+    }
+
+    //METHOD. This is a block of code that can be called
+    //private - used in THIS class
+    //static - allows calling directly from "main"
+    //void - returns no value
+    private static void checkTemperature(
+            double temperatureCelsius,
+            double minTemperatureCelsius,
+            double maxTemperatureCelsius)
+    {
+        if (temperatureCelsius > maxTemperatureCelsius) {
+            System.out.println("WARNING: Temperature too high");
+        } else if (temperatureCelsius < minTemperatureCelsius) {
+            System.out.println("WARNING: Temperature too low");
+        } else {
+            System.out.println("Temperature normal");
+        }
     }
 }
